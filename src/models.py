@@ -89,7 +89,7 @@ class riskScorer:
             record.flags = []
             record.r_score = 0
             record.r_level = "OFFICIAL"
-            print(record.url)
+            #print(record.url)
             return
 
         total = 0
@@ -105,4 +105,4 @@ class riskScorer:
         record.flags = flags
         record.r_level = self.classify(record=record)
         record.r_perc = round(record.r_score / self.max_score * 100, 2) 
-        print(round(record.r_score / self.max_score * 100, 2) )
+        #print(round(record.r_score / self.max_score * 100, 2) )

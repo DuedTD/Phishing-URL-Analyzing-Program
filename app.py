@@ -126,7 +126,7 @@ class MainWindow(QMainWindow):
             self, "Select Save Directory", "" ,"Text Files (*.txt);;All Files (*)"
         )
         if save_path:
-            print(save_path)
+            #print(save_path)
             with open(save_path, "w", encoding="utf-8-sig") as file:
                 file.write("--------| PHISHING ANALYZING REPORT |--------\n")
                 file.write("Index | URL | Score (Percentage) | Risk Level | Features | Phish ID\n")
@@ -152,7 +152,7 @@ class MainWindow(QMainWindow):
             chosenItems[phish_id] = self.recordData[phish_id]
 
         if chosenItems:
-            print(chosenItems)
+            #print(chosenItems)
             self.printSave(chosenItems)
 
     def visual(self):
@@ -172,7 +172,7 @@ class MainWindow(QMainWindow):
     def run_analyzer(self, file_path) -> None: 
         if not file_path: return
 
-        print(file_path)
+        #print(file_path)
         self.recordData = {}
 
         if os.path.exists(file_path):

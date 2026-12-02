@@ -28,7 +28,7 @@ def setUp(cfg: Dict[str, Any]):
     fixedKeyword["sus_chars"] = set(kws.get("sus_chars",[]))
     fixedKeyword["common_domains"] = set(kws.get("common_domains",[]))
     fixedKeyword["legitimate_hostname"] = set(kws.get("legitimate_hostname",[]))
-    print(fixedKeyword)
+    #print(fixedKeyword)
 
 def par_and_ext(id: str, raw_url:str, is_on = "Yes") -> urlRecord:
     record = urlRecord(id, raw_url, is_online = (str(is_on).strip().lower() == "yes"))
