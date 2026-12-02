@@ -1,0 +1,131 @@
+{
+    "max_score": 100,
+
+    "fixedkws":{
+        "common_domains": ["com", "org", "edu", "gov", "io", "co", "net"],
+        "sus_chars": ["@", "%", "-", "=", "_", "~", "?"],
+        "legitimate_hostname":
+        [   
+            "www.amazon.com",
+            "www.paypal.com",
+            "www.roblox.com", 
+            "www.facebook.com", 
+            "www.youtube.com", 
+            "openai.com", "chatgpt.com", 
+            "www.apple.com",
+            "www.microsoft.com", "login.microsoftonline.com", "outlook.live.com", 
+            "netflix.com", 
+            "store.steampowered.com", "steamcommunity.com",
+            "mail.google.com", "accounts.google.com",
+            "linkedin.com",
+            "yahoo.com"
+        ]
+    },
+
+    "levels": [
+        { "min_score": 80, "label": "CRITICAL" },
+        { "min_score": 60, "label": "HIGH" },
+        { "min_score": 40, "label": "MODERATE" },
+        { "min_score": 20, "label": "LOW" },
+        { "min_score": 5,  "label": "MINIMAL" },
+        { "min_score": 0,  "label": "SAFE" }
+    ],
+    "rules": [
+        {
+            "id": "LONG_URL",
+            "feature": "url_length",
+            "operator": ">",
+            "threshold": 75,
+            "weight": 15,
+            "exp": "Unusually Long URLs have a higher chance of being a Phish since the trusted website or original website contain a readable or easy to remember URLs."
+        },
+        {
+            "id": "L_LONG_URL",
+            "feature": "url_length",
+            "operator": ">",
+            "threshold": 100,
+            "weight": 10,
+            "exp": "Even Longer URLs can indicate Obfuscation"
+        },
+        {
+            "id": "LONG_HOSTNAME",
+            "feature": "hostname_length",
+            "operator": ">",
+            "threshold": 30,
+            "weight": 10,
+            "exp": "Long Hostname can mess up readability"
+        },
+        {
+            "id": "MANY_SUBDOMAINS",
+            "feature": "sub_domain",
+            "operator": ">=",
+            "threshold": 3,
+            "weight": 15,
+            "exp": "Website can impersonate the legitimate websites"
+        },
+        {
+            "id": "LONG_PATH",
+            "feature": "path_length",
+            "operator": ">",
+            "threshold": 40,
+            "weight": 10,
+            "exp": "Lengthy Directory may hide deceptive untrusted website"
+        },
+        {
+            "id": "HIGH_DIGIT_RATIO",
+            "feature": "digit_ratio",
+            "operator": ">",
+            "threshold": 0.2,
+            "weight": 15,
+            "exp": "A High Ratio Of Digits often appears as Auto-Generated Domains or Encoded Tracking Tokens"
+        },
+        {
+            "id": "SUSPICIOUS_CHARS",
+            "feature": "sus_chars",
+            "operator": ">=",
+            "threshold": 2,
+            "weight": 15,
+            "exp": "Multiple suspicious characters (@, -, _, %, =, ...) in the URL can be used for spoofing or obfuscation"
+        },
+        {
+            "id": "AT_SYMBOL_PRESENT",
+            "feature": "has_at_symbol",
+            "operator": "==",
+            "threshold": 1,
+            "weight": 25,
+            "exp": "The '@' symbol indicates an URL can trick users by causing browsers to ignore everything before it, the '@' symbol is also very hard to be recognized"
+        },
+        {
+            "id": "IP_HOST",
+            "feature": "is_ip",
+            "operator": "==",
+            "threshold": 1,
+            "weight": 25,
+            "exp": "Using Raw IPv4 instead of a legitimate domain name"
+        },
+        {
+            "id": "NON_HTTPS",
+            "feature": "is_non_https",
+            "operator": "==",
+            "threshold": 1,
+            "weight": 10,
+            "exp": "Lack of HTTPS scheme indicates unencrypted transport"
+        },
+        {
+            "id": "SCHEME IN HOSTNAME",
+            "feature": "scheme_in_hostname",
+            "operator": "==",
+            "threshold": 1,
+            "weight": 30,
+            "exp": "Sneak HTTP/HTTPS indicates a very high chance of a Phish"
+        },
+        {
+            "id": "NON_POPULAR_DOMAIN",
+            "feature": "non_pop_domain",
+            "operator": "==",
+            "threshold": 1,
+            "weight": 20,
+            "exp": "If the website domain is not well-known, it might contain malicious content"
+        }
+    ]
+}
