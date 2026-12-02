@@ -13,6 +13,13 @@ The following modules are also utilized by the program and come pre-installed wi
 - `typing`
 - `collections`
 - `dataclasses`
+- `sys`
+- `os`
+- `urllib`
+- `csv`
+- `ipaddress`
+- `json`
+- `pathlib`
 
 ### Requirements
 ```bash
@@ -20,8 +27,15 @@ matplotlib
 numpy
 PyQt5
 typing
-collection
+collections
 dataclasses
+sys
+os
+urllib
+json
+csv
+ipaddress
+pathlib
 ```
 
 ---
@@ -48,8 +62,8 @@ Once the analysis is complete, the interface dynamically displays action buttons
 - **Save Result:** Exports the analysis record for that single URL.
 
 ### If Input is a CSV File:
-- **Save All:** Exports the entire results table into a saved file.
-- **Save Chosen:** Click and drag (or `Ctrl`/`Shift` + Click) to select specific cells in the results table, then click **Save Chosen** to export only your highlighted selection.
+- **Save Result:** Exports the entire results table into a saved file.
+- **Save Chosen Result:** Click and drag (or `Ctrl`/`Shift` + Click) to select specific cells in the results table, then click **Save Chosen Result** to export only your highlighted selection.
 - **Show Visualizer:** Launches a separate visualization window displaying distribution figures and analytical charts for the processed dataset.
 
 ---
