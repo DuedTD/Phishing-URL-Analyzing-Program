@@ -38,8 +38,6 @@ ipaddress
 pathlib
 ```
 
----
-
 ## Usage
 
 1. **Launch the Application:**
@@ -52,8 +50,6 @@ pathlib
 3. **Run Analyzer:**
    Click the **Run Analyzer** button to begin scanning and evaluating the URL(s).
 
----
-
 ## Post-Analysis Actions
 
 Once the analysis is complete, the interface dynamically displays action buttons based on the type of input you provided:
@@ -65,8 +61,6 @@ Once the analysis is complete, the interface dynamically displays action buttons
 - **Save Result:** Exports the entire results table into a saved file.
 - **Save Chosen Result:** Click and drag (or `Ctrl`/`Shift` + Click) to select specific cells in the results table, then click **Save Chosen Result** to export only your highlighted selection.
 - **Show Visualizer:** Launches a separate visualization window displaying distribution figures and analytical charts for the processed dataset.
-
----
 
 ## Output Data Format
 
